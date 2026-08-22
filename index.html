@@ -66,7 +66,7 @@ button {
 
     font-size: 45px;
 
-    background: #D2B48C; /* Color arena */
+    background: #D2B48C;
 
     border: none;
 
@@ -120,7 +120,7 @@ button:hover {
 
 </head>
 
-<body onclick="activarAudio()">
+<body>
 
 <audio id="musica" loop>
 
@@ -138,27 +138,15 @@ button:hover {
 
 <script>
 
-let audioActivado = false;
-
-function activarAudio() {
-
-    if (!audioActivado) {
-
-        const audio = document.getElementById("musica");
-
-        audio.play().catch(() => {});
-
-        audioActivado = true;
-
-    }
-
-}
-
 function entrar() {
 
     const audio = document.getElementById("musica");
 
-    audio.play();
+    audio.play().catch((error) => {
+
+        console.log("No se pudo reproducir el audio:", error);
+
+    });
 
     window.open("https://fainvitaciones.com/carolina-mis-xv", "_blank");
 
