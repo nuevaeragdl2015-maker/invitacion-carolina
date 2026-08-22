@@ -125,37 +125,35 @@ boton.addEventListener("click", function() {
 
     /*
      * El usuario acaba de tocar el botón.
-     * Aprovechamos exactamente esta interacción
-     * para solicitar la reproducción del audio.
+     * Aprovechamos esta interacción para
+     * solicitar la reproducción del audio.
      */
 
     audio.play()
         .then(function() {
 
             /*
-             * El audio fue aceptado por el navegador.
-             * Abrimos la invitación.
+             * El audio fue aceptado.
+             * Vamos a la invitación en la MISMA pestaña.
+             * Esto evita que Safari bloquee una ventana emergente.
              */
 
-            window.open(
-                "https://fainvitaciones.com/carolina-mis-xv",
-                "_blank"
-            );
+            window.location.href =
+                "https://fainvitaciones.com/carolina-mis-xv";
 
         })
+
         .catch(function(error) {
 
             /*
              * Si el navegador bloquea el audio,
-             * abrimos de todas formas la invitación.
+             * entramos igualmente a la invitación.
              */
 
             console.log("Reproducción bloqueada:", error);
 
-            window.open(
-                "https://fainvitaciones.com/carolina-mis-xv",
-                "_blank"
-            );
+            window.location.href =
+                "https://fainvitaciones.com/carolina-mis-xv";
 
         });
 
